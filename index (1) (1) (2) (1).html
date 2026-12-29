@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>नमस्ते ऋषिकेश | योग, ध्यान, ट्रैवल एवं पूजा-पाठ</title>
+  <meta name="description" content="नमस्ते ऋषिकेश - हठ योगा, विन्यासा योगा, माइंडफुलनेस मेडिटेशन, 7-दिवसीय साधना शिविर, हिमालयी ट्रेकिंग और वैदिक पूजा-पाठ।">
+  <style>
+    :root {
+      --saffron: #ff7a00;
+      --saffron-dark: #d95d00;
+      --gold: #f5b041;
+      --deep-blue: #0f2537;
+      --light-bg: #fffaf3;
+      --text-dark: #1f2933;
+      --text-muted: #52606d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      top: 0 !important;
+    }
+
+    /* Google Translate बैनर छिपाएँ */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.skiptranslate {
+      display: none !important;
+    }
+
+    /* हेडर व नेविगेशन */
+    header {
+      background: rgba(15, 37, 55, 0.96);
+      color: #fff;
+      padding: 12px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .lotus-logo {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px rgba(245, 176, 65, 0.6));
+      transition: transform 0.3s ease;
+    }
+
+    .logo-wrap:hover .lotus-logo {
+      transform: scale(1.06);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffd166, #ff9933);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #d9e2ec;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #f0f4f8;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* ऊपर दाईं ओर भाषा बदलने का बटन */
+    .lang-box {
+      position: relative;
+      display: inline-block;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid var(--gold);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 40px;
+      background: #fff;
+      color: #222;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      min-width: 150px;
+      overflow: hidden;
+      z-index: 1200;
+    }
+
+    .lang-menu.show {
+      display: block;
+    }
+
+    .lang-menu button {
+      width: 100%;
+      padding: 9px 14px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #1f2933;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .lang-menu button:hover {
+      background: #fff3e0;
+      color: var(--saffron-dark);
+    }
+
+    #google_translate_element {
+      display: none;
+    }
+
+    /* हीरो सेक्शन */
+    .hero {
+      background: linear-gradient(rgba(10, 25, 41, 0.65), rgba(15, 37, 55, 0.82)),
+        url('https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 100px 6%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      margin-bottom: 14px;
+      color: #ffd166;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: 1.08rem;
+      color: #f0f4f8;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(255, 122, 0, 0.35);
+      margin: 6px;
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid #ffd166;
+      color: #ffd166;
+      padding: 10px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 6px;
+    }
+
+    /* सामान्य सेक्शन */
+    section {
+      padding: 68px 6%;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--deep-blue);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* ग्रिड कार्ड्स */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border: 1px solid #f0e6d6;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-bg {
+      height: 190px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      color: #fff;
+    }
+
+    .card-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 37, 55, 0.85), rgba(15, 37, 55, 0.1));
+    }
+
+    .card-bg h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.25rem;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .wa-btn {
+      display: inline-block;
+      text-align: center;
+      background: #25d366;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* साधना शिविर बैनर */
+    .shivir-box {
+      margin-top: 30px;
+      background: linear-gradient(135deg, #0f2537, #1c3f5e);
+      color: #fff;
+      padding: 28px;
+      border-radius: 16px;
+      border-left: 6px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .shivir-box h3 {
+      color: #ffd166;
+      margin-bottom: 6px;
+    }
+
+    /* फुटर व संपर्क */
+    footer {
+      background: var(--deep-blue);
+      color: #d9e2ec;
+      padding: 50px 6% 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    footer h4 {
+      color: #ffd166;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    footer a {
+      color: #d9e2ec;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 16px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+      nav {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- हेडर -->
+  <header>
+    <a href="#" class="logo-wrap">
+      <!-- सुनहरा-केसरिया कमल और ॐ लोगो -->
+      <div class="lotus-logo">
+        <svg viewBox="0 0 120 120" width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lotusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffd166"/>
+              <stop offset="50%" stop-color="#ff9933"/>
+              <stop offset="100%" stop-color="#d95d00"/>
+            </linearGradient>
+          </defs>
+          <!-- बाहरी पंखुड़ियाँ -->
+          <path d="M60 15 C45 40, 40 65, 60 90 C80 65, 75 40, 60 15 Z" fill="url(#lotusGrad)"/>
+          <path d="M60 88 C35 78, 18 55, 22 30 C40 42, 52 60, 60 88 Z" fill="url(#lotusGrad)" opacity="0.9"/>
+          <path d="M60 88 C85 78, 102 55, 98 30 C80 42, 68 60, 60 88 Z" fill="url(#lotusGrad)" opacity="0.9"/>
+          <path d="M60 92 C28 92, 10 75, 10 56 C28 60, 45 72, 60 92 Z" fill="#ffb703" opacity="0.85"/>
+          <path d="M60 92 C92 92, 110 75, 110 56 C92 60, 75 72, 60 92 Z" fill="#ffb703" opacity="0.85"/>
+          <!-- केंद्र का गोल बॉर्डर -->
+          <circle cx="60" cy="60" r="19" fill="#0f2537" stroke="#ffd166" stroke-width="2.5"/>
+          <!-- ॐ अक्षर -->
+          <text x="60" y="67" font-size="22" font-weight="bold" fill="#ffd166" text-anchor="middle">ॐ</text>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">नमस्ते ऋषिकेश</span>
+        <span class="brand-sub">योग • ट्रैवल • पूजा-पाठ</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#sadhana">योग व साधना</a>
+      <a href="#travel">माउंटेन ट्रैवल</a>
+      <a href="#puja">पूजा-पाठ</a>
+      <a href="#attractions">प्रमुख आकर्षण</a>
+      <a href="#contact">संपर्क</a>
+
+      <!-- भाषा बदलने का बटन (Top-Right) -->
+      <div class="lang-box">
+        <button class="lang-btn" onclick="toggleLangMenu()">🌐 भाषा / Language ▾</button>
+        <div id="langMenu" class="lang-menu">
+          <button onclick="setLanguage('hi')">🇮🇳 हिंदी (Hindi)</button>
+          <button onclick="setLanguage('en')">🇬🇧 English</button>
+          <button onclick="setLanguage('fr')">🇫🇷 Français</button>
+          <button onclick="setLanguage('de')">🇩🇪 Deutsch</button>
+          <button onclick="setLanguage('es')">🇪🇸 Español</button>
+          <button onclick="setLanguage('ru')">🇷🇺 Русский</button>
+          <button onclick="setLanguage('ja')">🇯🇵 日本語</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div id="google_translate_element"></div>
+
+  <!-- हीरो सेक्शन -->
+  <div class="hero">
+    <h1>नमस्ते ऋषिकेश में आपका स्वागत है</h1>
+    <p>माँ गंगा के पावन तट पर योग, ध्यान, हिमालयी ट्रेकिंग और वैदिक पूजा-पाठ का दिव्य एवं प्रामाणिक अनुभव। देश और विदेश के साधकों व यात्रियों के लिए।</p>
+    <a href="https://wa.me/917248114652?text=नमस्ते%20ऋषिकेश,%20मुझे%20योग%20या%20ट्रैवल%20की%20जानकारी%20चाहिए।" class="btn-primary">WhatsApp पर जुड़ें</a>
+    <a href="#sadhana" class="btn-outline">योग व साधना देखें</a>
+  </div>
+
+  <!-- 1. योग, ध्यान व साधना शिविर -->
+  <section id="sadhana">
+    <div class="section-title">
+      <h2>योग, ध्यान व 7-दिवसीय साधना शिविर</h2>
+      <p>अनुभवी मार्गदर्शन में शरीर, मन और आत्मा के संतुलन के लिए पारंपरिक योग कक्षाएँ</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80');">
+          <h3>हठ योगा (Hatha Yoga)</h3>
+        </div>
+        <div class="card-body">
+          <p>पारंपरिक आसन, प्राणायाम और शरीर की शुद्धता व लचीलेपन के लिए धीमी और संतुलित हठ योग साधना।</p>
+          <a class="wa-btn" href="https://wa.me/917248114652?text=मुझे%20हठ%20योगा%20की%20जानकारी%20चाहिए।">WhatsApp पर बुक करें</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80');">
+          <h3>विन्यासा योगा (Vinyasa Yoga)</h3>
+        </div>
+        <div class="card-body">
+          <p>श्वास और गति के सुंदर तालमेल के साथ ऊर्जा बढ़ाने और फिटनेस के लिए डायनेमिक फ्लो योगा सत्र।</p>
+          <a class="wa-btn" href="https://wa.me/917248114652?text=मुझे%20विन्यासा%20योगा%20की%20जानकारी%20चाहिए।">WhatsApp पर बुक करें</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=800&q=80');">
+          <h3>माइंडफुलनेस मेडिटेशन</h3>
+        </div>
+        <div class="card-body">
+          <p>तनाव से मुक्ति, मानसिक शांति और एकाग्रता के लिए मंत्र ध्यान, रिलैक्स मेडिटेशन और मौन अभ्यास।</p>
+          <a class="wa-btn" href="https://wa.me/917248114652?text=मुझे%20माइंडफुलनेस%20मेडिटेशन%20की%20जानकारी%20चाहिए।">WhatsApp पर बुक करें</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shivir-box">
+      <div>
+        <h3>7-दिवसीय ध्यान योग मौन साधना शिविर (ऑनलाइन)</h3>
+        <p>हर माह <strong>10 से 17 तारीख</strong> • समय: <strong>शाम/रात 7:00 से 8:00 बजे (IST)</strong></p>
+      </div>
+      <a href="https://wa.me/917248114652?text=मुझे%207-दिवसीय%20ध्यान%20योग%20मौन%20साधना%20शिविर%20में%20जुड़ना%20है।" class="btn-primary">रजिस्टर करें</a>
+    </div>
+  </section>
+
+  <!-- 2. माउंटेन ट्रैवल एवं ट्रेकिंग -->
+  <section id="travel">
+    <div class="section-title">
+      <h2>माउंटेन ट्रैवल एवं ट्रेकिंग</h2>
+      <p>उत्तराखंड के पावन हिमालयी मार्गों और सुरक्षित ट्रेकिंग अनुभवों की यात्रा</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80');">
+          <h3>हिमालयी ट्रेकिंग टूर</h3>
+        </div>
+        <div class="card-body">
+          <p>तुंगनाथ, चंद्रशिला, मध्मेश्वर और ऋषिकेश के आसपास के खूबसूरत पहाड़ी रास्तों की गाइडेड ट्रैकिंग।</p>
+          <a class="wa-btn" href="https://wa.me/917248114652?text=मुझे%20हिमालयी%20ट्रेकिंग%20टूर%20की%20जानकारी%20चाहिए।">ट्रिप बुक करें</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80');">
+          <h3>चारधाम एवं उत्तराखंड दर्शन</h3>
+        </div>
+        <div class="card-body">
+          <p>परिवार और विदेशी मेहमानों के लिए आरामदायक वाहन, ठहरने और स्थानीय गाइड के साथ आध्यात्मिक यात्रा।</p>
+          <a class="wa-btn" href="https://wa.me/917248114652?text=मुझे%20उत्तराखंड%20यात्रा%20पैकेज%20की%20जानकारी%20चाहिए।">यात्रा प्लान करें</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. पूजा-पाठ एवं अनुष्ठान -->
+  <section id="puja">
+    <div class="section-title">
+      <h2>पूजा-पाठ और वैदिक अनुष्ठान</h2>
+      <p>माँ गंगा के पावन तट पर विद्वान आचार्यों द्वारा पूर्ण विधि-विधान से संपन्न पूजन</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?auto=format&fit=crop&w=800&q=80');">
+          <h3>गंगा आरती व पूजन</h3>
+        </div>
+        <div class="card-body">
+          <p>परिवार के सुख-शांति और समृद्धि के लिए माँ गंगा की विशेष आरती, दीपदान और वैदिक संकल्प पूजन।</p>
+          <a class="wa-btn" href="https://wa.me/917248114652?text=मुझे%20गंगा%20आरती%20और%20पूजन%20की%20जानकारी%20चाहिए।">बुकिंग करें</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80');">
+          <h3>रुद्राभिषेक व हवन</h3>
+        </div>
+        <div class="card-body">
+          <p>भगवान शिव की कृपा, ग्रह शांति और स्वास्थ्य लाभ के लिए विधिपूर्वक रुद्राभिषेक और यज्ञ अनुष्ठान।</p>
+          <a class="wa-btn" href="https://wa.me/917248114652?text=मुझे%20रुद्राभिषेक%20या%20हवन%20की%20जानकारी%20चाहिए।">बुकिंग करें</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=800&q=80');">
+          <h3>पितृ पूजन व संस्कार</h3>
+        </div>
+        <div class="card-body">
+          <p>ऋषिकेश में शांतिपूर्ण वातावरण में तर्पण, नारायण बलि एवं सभी पारंपरिक वैदिक संस्कार।</p>
+          <a class="wa-btn" href="https://wa.me/917248114652?text=मुझे%20वैदिक%20संस्कार%20पूजन%20की%20जानकारी%20चाहिए।">संपर्क करें</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. प्रमुख आकर्षण -->
+  <section id="attractions">
+    <div class="section-title">
+      <h2>ऋषिकेश के प्रमुख आकर्षण</h2>
+      <p>यहाँ आकर इन दिव्य स्थलों का दर्शन जरूर करें</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1622308644420-b20142dc993c?auto=format&fit=crop&w=800&q=80');">
+          <h3>त्रिवेणी घाट</h3>
+        </div>
+        <div class="card-body">
+          <p>शाम की विश्वप्रसिद्ध गंगा आरती, मंत्रोच्चारण और दीपों की रोशनी से जगमगाता पावन संगम घाट।</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1596005554384-d293674c91d7?auto=format&fit=crop&w=800&q=80');">
+          <h3>जानकी झूला</h3>
+        </div>
+        <div class="card-body">
+          <p>मुनि की रेती और स्वर्ग आश्रम को जोड़ने वाला आधुनिक पुल, जहाँ से गंगा और पहाड़ों का अद्भुत नज़ारा दिखता है।</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=80');">
+          <h3>राम झूला</h3>
+        </div>
+        <div class="card-body">
+          <p>ऋषिकेश की पहचान — आश्रमों, मंदिरों और शांत गंगा तट को जोड़ने वाला ऐतिहासिक झूलता पुल।</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bg" style="background-image:url('https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80');">
+          <h3>नीलकंठ महादेव</h3>
+        </div>
+        <div class="card-body">
+          <p>घने जंगलों और पहाड़ियों के बीच स्थित भगवान शिव का प्रसिद्ध प्राचीन और परम पावन मंदिर।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- संपर्क और फुटर -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h4>नमस्ते ऋषिकेश</h4>
+        <p>14 बीघा, मुनि की रेती, ढालवाला,<br>ऋषिकेश, उत्तराखंड, भारत</p>
+      </div>
+      <div>
+        <h4>संपर्क करें</h4>
+        <p>कॉल / WhatsApp: <a href="tel:+917248114652">+91 7248114652</a></p>
+        <p>ईमेल: <a href="mailto:vickybangwal888@gmail.com">vickybangwal888@gmail.com</a></p>
+      </div>
+      <div>
+        <h4>सोशल मीडिया</h4>
+        <p><a href="https://instagram.com/vedic_dham_rishikesh" target="_blank">Instagram: @vedic_dham_rishikesh</a></p>
+        <p><a href="https://youtube.com/@vicky_vlogs88" target="_blank">YouTube: @vicky_vlogs88</a></p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 नमस्ते ऋषिकेश (namaste-rishikesh.com) • सर्वाधिकार सुरक्षित
+    </div>
+  </footer>
+
+  <!-- Google Translate स्क्रिप्ट -->
+  <script>
+    function toggleLangMenu() {
+      document.getElementById('langMenu').classList.toggle('show');
+    }
+
+    function setLanguage(lang) {
+      const select = document.querySelector('.goog-te-combo');
+      if (select) {
+        select.value = lang;
+        select.dispatchEvent(new Event('change'));
+      }
+      document.getElementById('langMenu').classList.remove('show');
+    }
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'hi',
+        includedLanguages: 'hi,en,fr,de,es,ru,ja',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    // बाहर क्लिक करने पर मेन्यू बंद करें
+    window.addEventListener('click', function(e) {
+      if (!e.target.closest('.lang-box')) {
+        const menu = document.getElementById('langMenu');
+        if (menu) menu.classList.remove('show');
+      }
+    });
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
